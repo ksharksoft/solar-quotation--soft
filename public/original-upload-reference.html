@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Shark Power Technologies | On-Grid Solar Quotation</title>
+<style>
+:root{--navy:#15294d;--navy2:#24406f;--gold:#b08d3c;--bg:#f2f4f8;--line:#d3d9e5;--ink:#1c2330;--mute:#54617b;--red:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.45 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:10px 16px}
+header b{font-size:18px;letter-spacing:.2px}header span{display:block;font-size:12px;color:#c9d3e6}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--navy2);padding:0 10px}
+nav button{background:none;border:0;color:#d7dfef;padding:10px 14px;font:inherit;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-bottom-color:var(--gold);font-weight:600}
+.wrap{max-width:1560px;margin:auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--navy);padding-left:8px;border-left:4px solid var(--gold)}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.g .w2{grid-column:span 2}.g .wf{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+input,select,textarea{width:100%;padding:7px 8px;border:1px solid #b6c0d2;border-radius:3px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input[type=checkbox]{width:auto}
+.chips label{display:inline-flex;gap:6px;align-items:center;margin:0 14px 6px 0;font-size:13px;color:var(--ink)}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);padding:8px 14px;border-radius:3px;font:inherit;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.red{background:#fff;color:var(--red);border-color:var(--red)}.btn.sm{padding:3px 8px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar h2{margin:0 auto 0 0;font-size:18px;color:var(--navy)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}.t th{background:#e9edf5;text-align:left;padding:6px;border-bottom:2px solid var(--line);color:var(--navy)}
+.t td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}.t .n{text-align:right;white-space:nowrap}.t input,.t select{padding:4px 6px}
+.scroll{overflow-x:auto}
+.warn{background:#fdecea;border-left:4px solid var(--red);padding:8px 10px;margin-bottom:10px;font-size:13px}
+.note{background:#fbf5e4;border-left:4px solid var(--gold);padding:8px 10px;margin-bottom:12px;font-size:13px}
+.miss{color:var(--red);font-weight:600}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);padding:10px 12px}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--mute)}
+.ed{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1300px){.ed{grid-template-columns:minmax(430px,540px) minmax(0,1fr)}.ed .pv{position:sticky;top:8px;align-self:start;max-height:96vh;overflow:auto}}
+.pv{background:#dfe4ee;padding:10px;border:1px solid var(--line);overflow:auto}
+dialog{border:1px solid var(--line);border-radius:4px;padding:16px;width:min(620px,94vw)}
+.sheet{width:190mm;background:#fff;color:#000;font:11px/1.3 Arial,Helvetica,sans-serif;margin:0 auto}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet td,.sheet th{border:1px solid #000;padding:3px 5px;vertical-align:middle;word-wrap:break-word}
+.sheet tr{break-inside:avoid;page-break-inside:avoid}
+.sheet .c{text-align:center}.sheet .r{text-align:right}.sheet .sf{font-family:Cambria,"Times New Roman",serif}
+.sheet .ttl{font-size:17px;font-weight:700;text-align:center}.sheet .co{font-size:22px;font-weight:700;color:#15294d;text-align:center}
+.sheet .ad{font-size:14px;font-weight:700;color:#15294d;text-align:center}.sheet .h{font-size:13px;font-weight:700;color:#15294d}
+.sheet .rd{color:#b00000;font-weight:700;font-size:12px}.sheet th{background:#fff;font-size:11.5px}
+.sheet .lg{height:60px;display:flex;align-items:center;justify-content:center;font:700 20px Cambria,serif;color:#fff;background:#15294d}
+.sheet img{max-height:64px;max-width:100%;display:block;margin:auto}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.mw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px}
+.side button{display:flex;justify-content:space-between;width:100%;gap:8px;background:none;border:0;border-left:3px solid transparent;padding:8px 10px;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}
+.side button.on{background:#eef1f8;border-left-color:var(--gold);font-weight:600;color:var(--navy)}
+@media(max-width:820px){.mw{grid-template-columns:1fr}.side{display:flex;overflow-x:auto}.side button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent}.side button.on{border-bottom-color:var(--gold)}}
+#printroot{display:none}
+@media print{@page{size:A4;margin:10mm}body>*:not(#printroot){display:none!important}#printroot{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><b>K-Shark Power Technologies</b><span>On-Grid Solar Quotation Generator</span></header>
+<nav id="nav"></nav>
+<div class="wrap"><div id="bk"></div><div id="app"></div></div>
+<dialog id="dlg"></dialog>
+<div id="printroot"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+const K='kshark_solar_v1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10),today=()=>new Date().toISOString().slice(0,10);
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o),set=(o,p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((x,k)=>x[k],o)[l]=v};
+const inr=n=>'₹ '+(+n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),R2=x=>Math.round(x*100)/100;
+const dmy=d=>d.split('-').reverse().join('-'),norm=s=>String(s).trim().toLowerCase();
+function ordDate(d,add){const t=new Date(d+'T00:00:00');t.setDate(t.getDate()+(+add||0));const n=t.getDate(),s=(n%10==1&&n!=11)?'st':(n%10==2&&n!=12)?'nd':(n%10==3&&n!=13)?'rd':'th';return n+s+' '+t.toLocaleString('en-GB',{month:'short'})+', '+t.getFullYear()}
+const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+const w2=n=>n<20?ones[n]:tens[n/10|0]+(n%10?' '+ones[n%10]:''),w3=n=>n>99?ones[n/100|0]+' Hundred'+(n%100?' and '+w2(n%100):''):w2(n);
+function words(x){x=Math.round(x*100);let r=Math.floor(x/100),p=x%100;if(!r&&!p)return'Zero Rupees Only';const o=[];
+ for(const[v,nm]of[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']]){const k=Math.floor(r/v);if(k){o.push(w2(k)+' '+nm);r%=v}}
+ if(r)o.push(r<100&&o.length?'and '+w2(r):w3(r));return(o.join(', ')||'Zero')+' Rupees'+(p?' and '+w2(p)+' Paise':'')+' Only'}
+
+/* ---------- catalogue ---------- */
+const CAPS=[1,2,3,4,5,6,7,8,9,10,15,20,25,30,50],INVC=[1,2,3,4,5,6,8,10,15,20,25,30];
+const RANGES=['1–3 kW','3–5 kW','5–10 kW','10–15 kW','15–20 kW','20–30 kW','30–50 kW'],RHI=[3,5,10,15,20,30,50];
+const DCC=['1 IN 1 OUT','2 IN 1 OUT','2 IN 2 OUT','4 IN 1 OUT','4 IN 2 OUT'],ACC=['Single phase','Three phase','With changeover','Without changeover'];
+const PB=['UTL','Loom Solar','Luminous','Vikram Solar','Adani Solar','Tata Solar','Waaree'],IB=['UTL','Polycab','Microtek','Luminous'],CB=['Polycab','Microtek','V-Guard'];
+const DCS=['4 sq.mm','6 sq.mm','10 sq.mm'],ACS=['1C × 4 sq.mm','1C × 6 sq.mm','1C × 10 sq.mm','4C × 4 sq.mm','4C × 6 sq.mm','4C × 10 sq.mm'];
+const CATS=['Solar Panels','On-Grid Solar Inverters','DCDB','ACDB','DC Solar Cables','AC Power Cables','Earthing Materials','Lightning Arresters','Mounting Structures','Electrical Accessories','Installation & Labour Charges','Transportation Charges','Other Materials'];
+const OLDC=['Solar panels','On-grid inverters','DCDB','ACDB','DC cables','AC cables','Earthing materials','Lightning arresters','Mounting structures','Electrical accessories','Labour and installation','Transportation','Other charges'];
+const SHOW=[0,1,2,3,4,5,8,6,7,9,10,11,12].map(i=>CATS[i]),MT=['Manufacturer MRP','Distributor price','Marketplace selling price'];
+function mig(d){d.prices.forEach(p=>{const i=OLDC.indexOf(p.cat);if(i>=0)p.cat=CATS[i];if(p.mrp===undefined)Object.assign(p,{mrp:'',mrpType:MT[2],seller:'',url:'',verified:'',notes:'',updated:today(),hist:[]})});return d}
+// key,label,category,spec,unit,default qty,default on,seed price
+const OPT=[['ech','Chemical Earthing Electrodes',CATS[6],'Copper bonded','Nos',()=>3,1,1700],['ecu','Copper-bonded Earthing',CATS[6],'Copper bonded rod','Nos',()=>1],['egi','GI Earthing',CATS[6],'GI pipe earthing','Nos',()=>1],
+['ecb','Earthing Cable',CATS[6],'4 sq.mm Green','Lot',()=>1,1,2600],['la','Lightning Arrester',CATS[7],'ESE type','No',()=>1,1,11000],
+['dci','DC Isolator',CATS[9],'DC isolator switch','No',()=>1],['aci','AC Isolator',CATS[9],'AC isolator switch','No',()=>1],['mc4','MC4 Connectors',CATS[9],'MC4 connector pair','Pair',c=>c.pq],
+['cgl','Cable Glands',CATS[9],'Compression glands','Nos',()=>4],['lug','Cable Lugs',CATS[9],'Heavy-duty terminations','Lot',()=>1,1,2230],
+['ctr','Cable Tray',CATS[9],'GI perforated tray','Mtr',()=>10],['con','Conduit Pipes',CATS[9],'Roof to inverter path','Mtr',()=>20],
+['mnt','Mounting Structures',CATS[8],'Hot-dip galvanised structure','kW',c=>c.cap],['clp','Module Clamps',CATS[8],'Aluminium clamp set','Set',c=>c.pq],['fas','Fasteners',CATS[8],'SS fasteners','Lot',()=>1],
+['cab','AC/DC Cabling Works',CATS[10],'Laying & termination','Job',()=>1,1,17200],['tst','Testing and Commissioning',CATS[10],'System validation','Job',()=>1,1,0],['ins','Installation Charges',CATS[10],'Erection of panels & structure','Job',()=>1],
+['trn','Transportation Charges',CATS[11],'Material delivery to site','Job',()=>1],['doc','Documentation',CATS[10],'As-built drawings & manuals','Job',()=>1,1,0]];
+function seed(){const L=[],a=(name,cat,spec,unit,price='',gst=18,incl=true)=>L.push({id:uid(),name,cat,spec:String(spec),unit,price,gst,incl,active:true,mrp:'',mrpType:MT[2],seller:'',url:'',verified:'',notes:'',updated:today(),hist:[]});
+ [440,540,550,590,610].forEach(w=>a('Solar Panel',CATS[0],w+' W','No','',5));
+ INVC.forEach(c=>a('On-grid Solar Inverter',CATS[1],c+' kW','No',c==5?37950:'',5));
+ RANGES.forEach(r=>{DCC.forEach(c=>a('DC Distribution Box',CATS[2],r+' | '+c,'No',r=='3–5 kW'&&c==DCC[0]?3500:''));ACC.forEach(c=>a('AC Distribution Box',CATS[3],r+' | '+c,'No',r=='3–5 kW'&&c=='With changeover'?4160:''))});
+ DCS.forEach(s=>['Lot','Metre'].forEach(u=>a('Solar DC Cable',CATS[4],s+' | '+u,u,s=='4 sq.mm'&&u=='Lot'?5680:'')));
+ ACS.forEach(s=>['Lot','Metre'].forEach(u=>a('AC Power Cable',CATS[5],s+' | '+u,u,s=='1C × 4 sq.mm'&&u=='Lot'?5520:'')));
+ OPT.forEach(o=>a(o[1],o[2],o[3],o[4],o[7]??''));return L}
+function fresh(){return{v:1,co:{name:'K. SHARK POWER TECHNOLOGIES',addr:'12/4, Railway Feeder Road, Tenkasi - 627 811',phone:'+91 7094488805',gstin:'33HHSPS7531A1Z3',email:'',logo:'',bank:'',terms:'50% Advance Payment.',scope:'Sanction Load Payment\nEB Name Correction or Change',days:7,prefix:'KSK-26-',seq:1225},prices:seed(),quotes:[],lastBackup:0}}
+function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.prices&&d.co)return mig(d)}catch(e){}return fresh()}
+let S=load(),cur=null,view='dash',mf={q:'',cat:''};
+function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){alert('Could not save to browser storage (it may be full or blocked). Export a JSON backup now.');return false}}
+
+/* ---------- quotation engine ---------- */
+function newQ(){const c=S.co;return{id:uid(),no:c.prefix+c.seq,date:today(),days:c.days,status:'Draft',cust:{name:'',org:'',addr:'',district:'',phone:'',alt:'',gstin:'',attn:'',loc:''},cat:'Residential',cs:'3',cc:'',pb:[],pw:540,ptech:'Mono PERC',pq:null,ib:[],icSel:'auto',icCustom:'',dcdbR:'auto',dcdbRT:'',dcdbC:'1 IN 1 OUT',dcdbT:'',acdbR:'auto',acdbRT:'',acdbC:'With changeover',acdbT:'',dcb:[],dcs:'4 sq.mm',dcu:'Lot',acb:[],acs:'1C × 4 sq.mm',acu:'Lot',opt:Object.fromEntries(OPT.filter(o=>o[6]).map(o=>[o[0],1])),q:{},disc:0,supply:'intra',brk:0,terms:c.terms,scope:c.scope}}
+const cap=q=>q.cs==='custom'?(+q.cc||0):+q.cs,autoPQ=q=>+q.pw>0&&cap(q)>0?Math.ceil(cap(q)*1000/+q.pw):0,PQ=q=>q.pq!=null&&q.pq!==''?+q.pq:autoPQ(q);
+const sugInv=c=>INVC.find(x=>x>=c)||c,invCap=q=>q.icSel==='auto'?sugInv(cap(q)):q.icSel==='custom'?+q.icCustom||0:+q.icSel;
+const rangeFor=c=>RANGES[RHI.findIndex(h=>c<=h)]||'Custom';
+const rng=(q,f)=>q[f]==='auto'?rangeFor(cap(q)):q[f],rngTxt=(q,f)=>rng(q,f)==='Custom'?q[f+'T']||'custom range':rng(q,f);
+const find=(cat,fn)=>S.prices.find(p=>p.active&&p.cat===cat&&fn(p));
+const J=a=>a.length?a.join(' / ')+' ':'';
+function lines(q){const c=cap(q),pq=PQ(q),L=[],ctx={cap:c,pq};
+ const add=(k,desc,spec,unit,qty,m)=>{const o=q.q[k];L.push({k,desc,spec,unit,def:qty,qty:o!=null&&o!==''?+o:qty,m})};
+ add('pnl','Solar PV Modules',J(q.pb)+q.pw+' Wp '+q.ptech+' Solar Panel','No',pq,find(CATS[0],p=>norm(p.spec)===norm(q.pw+' W')));
+ const ic=invCap(q);add('inv','Solar Inverter',J(q.ib)+ic+' kW On-grid Inverter','No',1,find(CATS[1],p=>norm(p.spec)===norm(ic+' kW')));
+ const dc=q.dcdbC==='Custom'?q.dcdbT||'Custom':q.dcdbC,ac=q.acdbC==='Custom'?q.acdbT||'Custom':q.acdbC;
+ add('dcdb','DC Distribution System','DCDB - '+dc+' ('+rngTxt(q,'dcdbR')+')','No',1,find(CATS[2],p=>norm(p.spec)===norm(rng(q,'dcdbR')+' | '+q.dcdbC)));
+ add('acdb','AC Distribution Board','ACDB - '+ac+' ('+rngTxt(q,'acdbR')+')','No',1,find(CATS[3],p=>norm(p.spec)===norm(rng(q,'acdbR')+' | '+q.acdbC)));
+ add('dcc','Solar DC Cable',J(q.dcb)+q.dcs+' UV-resistant',q.dcu==='Metre'?'Mtr':q.dcu,q.dcu==='Lot'?1:Math.round(15+5*c),find(CATS[4],p=>norm(p.spec)===norm(q.dcs+' | '+q.dcu)));
+ add('acc','AC Power Cable',J(q.acb)+q.acs+' (Cu)',q.acu==='Metre'?'Mtr':q.acu,q.acu==='Lot'?1:Math.round(10+3*c),find(CATS[5],p=>norm(p.spec)===norm(q.acs+' | '+q.acu)));
+ OPT.forEach(o=>{if(q.opt[o[0]])add(o[0],o[1],o[3],o[4],o[5](ctx),find(o[2],p=>norm(p.name)===norm(o[1])))});return L}
+function calc(q,L){let sg=0,sb=0,st=0,ent=0,miss=[];
+ const rows=L.map(l=>{const ok=l.m&&l.m.price!==''&&!isNaN(l.m.price);if(!ok)miss.push(l);const up=ok?+l.m.price:0,tot=l.qty*up,g=ok?+l.m.gst||0:0;
+  const b=ok&&l.m.incl?tot/(1+g/100):tot,t=ok&&l.m.incl?tot-b:tot*g/100;sg+=b+t;sb+=b;st+=t;ent+=tot;return{up,tot,ok}});
+ const disc=Math.min(Math.max(+q.disc||0,0),sg),f=sg?disc/sg:0,tax=R2(st*(1-f));
+ return{rows,miss,ent:R2(ent),disc:R2(disc),taxable:R2(sb*(1-f)),tax,grand:R2(sg-disc)}}
+
+/* ---------- quotation document ---------- */
+function sheetHTML(q){const co=S.co,L=lines(q),r=calc(q,L),u=q.cust,c=cap(q),cl=r.disc||q.brk;
+ const body=L.map((l,i)=>`<tr><td class=c>${i+1}</td><td>${esc(l.desc)}</td><td>${esc(l.spec)}</td><td class=c>${esc(l.unit)}</td><td class=c>${l.qty}</td><td class=r>${r.rows[i].ok?inr(r.rows[i].up):'—'}</td><td class=r>${r.rows[i].ok?inr(r.rows[i].tot):'—'}</td></tr>`).join('');
+ const fr=(a,b,bold)=>`<tr><td colspan=6 class="${bold?'c h':'r'}" style="${bold?'font-size:13px':''}">${a}</td><td class=r style="${bold?'font-weight:700;font-size:13px':''}">${b}</td></tr>`;
+ let foot='';if(q.brk){foot+=fr('Total (as listed)',inr(r.ent))+(r.disc?fr('Discount','- '+inr(r.disc)):'')+fr('Taxable Value',inr(r.taxable))+(q.supply==='intra'?fr('CGST',inr(r.tax/2))+fr('SGST',inr(r.tax/2)):fr('IGST',inr(r.tax)))}else if(r.disc)foot+=fr('Total (as listed)',inr(r.ent))+fr('Discount','- '+inr(r.disc));
+ foot+=fr('Grand Total',inr(r.grand),1);
+ const lines_=t=>esc(t).split('\n').map(x=>`<div>${x}</div>`).join('');
+ return`<div class="sheet"><table><colgroup><col style="width:6%"><col style="width:22%"><col style="width:31%"><col style="width:7%"><col style="width:6%"><col style="width:14%"><col style="width:14%"></colgroup>
+<tr><td colspan=2 style="padding:4px">${co.logo?`<img src="${co.logo}">`:`<div class=lg>${esc((co.name||'K').trim().slice(0,1))} SHARK</div>`}</td><td colspan=5 class="ttl sf">COMMERCIALS FOR ${c} KW ONGRID SOLAR SYSTEM</td></tr>
+<tr><td colspan=7 class="co sf">${esc(co.name)}</td></tr><tr><td colspan=7 class="ad sf">${esc(co.addr)}</td></tr>
+<tr><td colspan=4 class="h sf" style="font-size:14px">Invoice No: ${esc(q.no)}</td><td colspan=3 class="h sf" style="font-size:14px">Date: ${dmy(q.date)}</td></tr>
+<tr><td colspan=4 class="h sf">Contact: ${esc(co.phone)}${co.email?' | '+esc(co.email):''}</td><td colspan=3 class="h sf">GSTIN: ${esc(co.gstin)}</td></tr>
+<tr><td colspan=4 class="rd sf">Kind Attention: ${esc(u.attn||u.name)}${u.district?', '+esc(u.district):''}</td><td colspan=3 class="rd sf">Mobile: ${esc(u.phone)}${u.alt?' / '+esc(u.alt):''}</td></tr>
+<tr><td colspan=7><b>To:</b> ${esc([u.name,u.org,u.addr,u.district].filter(Boolean).join(', '))}${u.loc?' &nbsp;|&nbsp; <b>Project location:</b> '+esc(u.loc):''}${u.gstin?' &nbsp;|&nbsp; <b>GSTIN:</b> '+esc(u.gstin):''}</td></tr>
+<tr><th>Sl. No</th><th>Item Description</th><th>Specification</th><th>Unit</th><th>Qty</th><th>Unit Price</th><th>Total Price</th></tr>${body}${foot}
+<tr><td colspan=7 class="h sf" style="font-size:13px">Amount In Words: ${words(r.grand)}</td></tr>
+<tr><td colspan=4 class="h sf">Terms &amp; Conditions:</td><td colspan=3 class="h sf">Customer Scope:</td></tr>
+<tr><td colspan=4 class=c style="vertical-align:top;font-weight:700">${lines_(q.terms)}<div style="margin-top:4px">Quotation Validity: ${ordDate(q.date,q.days)}</div></td><td colspan=3 class=c style="vertical-align:top;font-weight:700">${lines_(q.scope)}</td></tr>
+${co.bank?`<tr><td colspan=7><b>Bank Details:</b> ${esc(co.bank).replace(/\n/g,' | ')}</td></tr>`:''}</table></div>`}
+const canOut=q=>{const m=calc(q,lines(q)).miss;if(m.length){alert('Missing master price for:\n'+m.map(l=>'• '+l.desc+' – '+l.spec).join('\n')+'\n\nAdd these rates in the Master Price Sheet first.');return false}return true};
+const fname=q=>((q.cust.name||'Quotation').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_'))+'_'+q.date+'.pdf';
+function dlPdf(q){if(!canOut(q))return;if(!window.html2pdf){alert('PDF library could not load (check internet). Use Print and choose "Save as PDF".');return}
+ const h=document.createElement('div');h.style.cssText='position:absolute;left:-9999px;top:0';h.innerHTML=sheetHTML(q);document.body.appendChild(h);
+ html2pdf().set({margin:10,filename:fname(q),image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(h.firstChild).save().then(()=>h.remove(),()=>h.remove())}
+function prt(q){if(!canOut(q))return;$('#printroot').innerHTML=sheetHTML(q);window.print()}
+
+/* ---------- navigation ---------- */
+const TABS=[['dash','Dashboard'],['new','New Quotation'],['saved','Saved Quotations'],['master','Master Price Sheet'],['settings','Company Settings'],['backup','Backup & Restore']];
+function go(v){view=v;if(v==='new'&&!cur)cur=newQ();
+ $('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]===v?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+ const days=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null;
+ $('#bk').innerHTML=days===null||days>=7?`<div class="note"><b>Back up your data.</b> Everything is stored only in this browser on this device and does not sync to other devices. ${days===null?'No backup has been made yet.':'Last backup was '+days+' days ago.'} <button class="btn sm gold" onclick="go('backup')">Open backup</button></div>`:'';
+ ({dash:vDash,new:vEdit,saved:vSaved,master:vMaster,settings:vSettings,backup:vBackup})[v]();window.scrollTo(0,0)}
+const app=$('#app');
+const newQuote=()=>{cur=newQ();go('new')};
+const openQ=(id,toPrev)=>{cur=JSON.parse(JSON.stringify(S.quotes.find(x=>x.id===id)));go('new');if(toPrev)$('#prev').scrollIntoView()};
+const gt=q=>calc(q,lines(q));
+
+/* ---------- dashboard ---------- */
+function vDash(){const Q=S.quotes,tot=Q.reduce((a,q)=>a+gt(q).grand,0),by=k=>Q.filter(q=>q.cat===k).length,fq={};Q.forEach(q=>{const c=cap(q);fq[c]=(fq[c]||0)+1});
+ const top=Object.entries(fq).sort((a,b)=>b[1]-a[1]).slice(0,6),rec=[...Q].sort((a,b)=>b.date.localeCompare(a.date)||0).slice(0,6);
+ app.innerHTML=`<div class=bar><h2>Dashboard</h2><button class=btn onclick="newQuote()">Create Quotation</button><button class="btn alt" onclick="go('master')">Master Price Sheet</button><button class="btn alt" onclick="go('saved')">Saved Quotations</button><button class="btn alt" onclick="go('settings')">Company Settings</button></div>
+ <div class=stats><div class=stat><b>${Q.length}</b><span>Total quotations</span></div><div class=stat><b>${inr(tot)}</b><span>Total quotation value</span></div><div class=stat><b>${by('Residential')}</b><span>Residential</span></div><div class=stat><b>${by('Commercial')}</b><span>Commercial</span></div><div class=stat><b>${by('Industrial')}</b><span>Industrial</span></div></div>
+ <div class=g style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class=card><h3>Recent quotations</h3>${rec.length?`<table class=t><tr><th>No.</th><th>Customer</th><th>kW</th><th class=n>Total</th></tr>${rec.map(q=>`<tr><td><a href="#" onclick="openQ('${q.id}');return false">${esc(q.no)}</a></td><td>${esc(q.cust.name)}</td><td>${cap(q)}</td><td class=n>${inr(gt(q).grand)}</td></tr>`).join('')}</table>`:'<p>No quotations yet. Create your first quotation.</p>'}</div>
+ <div class=card><h3>Frequently quoted capacities</h3>${top.length?`<table class=t><tr><th>Capacity</th><th>Quotations</th></tr>${top.map(t=>`<tr><td>${t[0]} kW</td><td>${t[1]}</td></tr>`).join('')}</table>`:'<p>Capacity statistics appear after you save quotations.</p>'}</div></div>`}
+
+/* ---------- editor ---------- */
+function vEdit(){const q=cur,I=(l,p,t='text',x='',cl='')=>`<div class="${cl}"><label>${l}</label><input type=${t} data-p="${p}" value="${esc(get(q,p))}" ${x}></div>`,
+ Sel=(l,p,o,x='',cl='',id='')=>`<div class="${cl}" ${id}><label>${l}</label><select data-p="${p}">${o.map(v=>{const[a,b]=Array.isArray(v)?v:[v,v];return`<option value="${esc(a)}" ${String(get(q,p))===String(a)?'selected':''}>${esc(b)}</option>`}).join('')}</select></div>`,
+ Ch=(n,a)=>`<div class=chips>${a.map(b=>`<label><input type=checkbox data-arr="${n}" value="${b}" ${q[n].includes(b)?'checked':''}>${b}</label>`).join('')}</div>`,
+ rs=(p,auto)=>[['auto','Auto (by capacity)'],...RANGES,'Custom'];
+ app.innerHTML=`<div class=bar><h2>Quotation ${esc(q.no)}</h2><button class="btn alt" onclick="newQuote()">Start new</button><button class="btn gold" onclick="saveQ()">Save quotation</button><button class=btn onclick="dlPdf(cur)">Download PDF</button><button class="btn alt" onclick="prt(cur)">Print</button></div>
+ <div class=ed><div>
+ <div class=card><h3>Customer details</h3><div class=g>${I('Quotation number','no')}${I('Quotation date','date','date')}${I('Validity (days)','days','number','min=0')}${Sel('Status','status',['Draft','Sent','Accepted','Lost'])}${I('Customer name','cust.name')}${I('Company / Organisation','cust.org')}${I('Address','cust.addr','text','','w2')}${I('District','cust.district')}${I('Contact number','cust.phone')}${I('Alternate mobile','cust.alt')}${I('Customer GSTIN (optional)','cust.gstin')}${I('Kind attention','cust.attn')}${I('Project location','cust.loc')}</div></div>
+ <div class=card><h3>Solar system</h3><div class=g>${Sel('System category','cat',['Residential','Commercial','Industrial'])}<div><label>System type</label><input value="On-grid solar system" disabled></div>${Sel('Solar capacity','cs',[...CAPS.map(c=>[c,c+' kW']),['custom','Custom capacity']])}<div id=ccw><label>Custom capacity (kW)</label><input type=number min=0 step=0.1 data-p=cc value="${esc(q.cc)}"></div></div></div>
+ <div class=card><h3>Solar panels</h3><label>Brands (shown on quotation; price comes from the master sheet)</label>${Ch('pb',PB)}<div class=g>${I('Panel wattage (W)','pw','number','min=1 list=wl')}${I('Panel technology','ptech','text','list=tl')}<div><label>Panel quantity</label><input id=pqi type=number min=0 data-p=pq></div><div><label>Total DC capacity</label><input id=dcw disabled></div></div><datalist id=wl>${[330,400,440,445,540,550,580,590,610,620].map(w=>`<option>${w}`).join('')}</datalist><datalist id=tl><option>Mono PERC<option>Mono PERC Bifacial<option>TOPCon<option>Mono (DCR)</datalist><p style="font-size:12px;color:var(--mute);margin:6px 0 0">Quantity = DC capacity ÷ panel wattage, rounded up. Clear the field to return to automatic.</p></div>
+ <div class=card><h3>Inverter</h3><label>Brands</label>${Ch('ib',IB)}<div class=g>${Sel('Inverter capacity','icSel',[['auto','Auto'],...INVC.map(c=>[c,c+' kW']),['custom','Custom']],'','','id=icw')}<div id=icc><label>Custom (kW)</label><input type=number min=0 data-p=icCustom value="${esc(q.icCustom)}"></div></div></div>
+ <div class=card><h3>DCDB and ACDB</h3><div class=g>${Sel('DCDB capacity range','dcdbR',rs())}<div id=dr1><label>Custom range text</label><input data-p=dcdbRT value="${esc(q.dcdbRT)}"></div>${Sel('DCDB configuration','dcdbC',[...DCC,'Custom'])}<div id=dt1><label>Custom DCDB text</label><input data-p=dcdbT value="${esc(q.dcdbT)}"></div>${Sel('ACDB capacity range','acdbR',rs())}<div id=ar1><label>Custom range text</label><input data-p=acdbRT value="${esc(q.acdbRT)}"></div>${Sel('ACDB configuration','acdbC',[...ACC,'Custom'])}<div id=at1><label>Custom ACDB text</label><input data-p=acdbT value="${esc(q.acdbT)}"></div></div></div>
+ <div class=card><h3>Cables</h3><label>DC cable brands</label>${Ch('dcb',CB)}<div class=g>${Sel('DC cable size','dcs',DCS)}${Sel('DC cable quantity unit','dcu',['Lot','Metre'])}</div><label style="margin-top:10px">AC cable brands</label>${Ch('acb',CB)}<div class=g>${Sel('AC cable specification','acs',ACS)}${Sel('AC cable quantity unit','acu',['Lot','Metre'])}</div></div>
+ <div class=card><h3>Other materials and services</h3><div class=chips>${OPT.map(o=>`<label><input type=checkbox data-opt="${o[0]}" ${q.opt[o[0]]?'checked':''}>${o[1]}</label>`).join('')}</div></div>
+ <div class=card><h3>Pricing, terms and scope</h3><div class=g>${I('Discount (₹, on grand total)','disc','number','min=0')}${Sel('GST supply type','supply',[['intra','Intra-state (CGST + SGST)'],['inter','Inter-state (IGST)']])}${Sel('GST breakdown on quotation','brk',[[0,'Hide (grand total only)'],[1,'Show CGST/SGST/IGST']])}<div class=wf><label>Terms &amp; conditions (one per line)</label><textarea rows=3 data-p=terms>${esc(q.terms)}</textarea></div><div class=wf><label>Customer scope (one per line)</label><textarea rows=3 data-p=scope>${esc(q.scope)}</textarea></div></div></div>
+ </div><div><div class=card><h3>Items and quantities</h3><div id=warn></div><div class=scroll id=items></div><div id=sum style="margin-top:10px"></div><p style="font-size:12px;color:var(--mute)">Rates are read-only and come from the Master Price Sheet. Change a rate there and every quotation updates.</p></div>
+ <div class=pv id=prev></div></div></div>`;upd()}
+function upd(skip){const q=cur,L=lines(q),r=calc(q,L),h=(id,on)=>{const e=$(id);if(e)e.hidden=!on};
+ const pqi=$('#pqi');if(pqi){if(q.pq==null&&pqi!==document.activeElement)pqi.value=autoPQ(q);$('#dcw').value=(PQ(q)*q.pw/1000).toFixed(2)+' kWp'}
+ h('#ccw',q.cs==='custom');h('#icc',q.icSel==='custom');h('#dr1',q.dcdbR==='Custom');h('#dt1',q.dcdbC==='Custom');h('#ar1',q.acdbR==='Custom');h('#at1',q.acdbC==='Custom');
+ const io=$('#icw select').options[0];io.textContent='Auto ('+sugInv(cap(q))+' kW)';
+ if(!skip)$('#items').innerHTML=`<table class=t><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th class=n>Rate</th><th class=n>Total</th></tr>${L.map((l,i)=>`<tr><td>${i+1}</td><td><b>${esc(l.desc)}</b><br><span style="color:var(--mute)">${esc(l.spec)}</span></td><td>${esc(l.unit)}</td><td style="width:80px"><input type=number min=0 step=any data-q="${l.k}" value="${l.qty}"></td><td class=n>${r.rows[i].ok?inr(r.rows[i].up):'<span class=miss>Not set</span>'}</td><td class=n data-tot="${l.k}">${r.rows[i].ok?inr(r.rows[i].tot):'—'}</td></tr>`).join('')}</table>`;
+ else L.forEach((l,i)=>{const e=document.querySelector(`[data-tot="${l.k}"]`);if(e)e.textContent=r.rows[i].ok?inr(r.rows[i].tot):'—'});
+ $('#warn').innerHTML=r.miss.length?`<div class=warn><b>Missing master price – quotation cannot be downloaded or printed.</b><br>${r.miss.map(l=>esc(l.desc+' – '+l.spec)).join('<br>')}<br><button class="btn sm" onclick="go('master')">Open Master Price Sheet</button> (your draft is kept)</div>`:'';
+ $('#sum').innerHTML=`<table class=t style="max-width:360px;margin-left:auto"><tr><td>Total as listed</td><td class=n>${inr(r.ent)}</td></tr>${r.disc?`<tr><td>Discount</td><td class=n>- ${inr(r.disc)}</td></tr>`:''}<tr><td>Taxable value</td><td class=n>${inr(r.taxable)}</td></tr><tr><td>GST (${q.supply==='intra'?'CGST+SGST':'IGST'})</td><td class=n>${inr(r.tax)}</td></tr><tr><th>Grand total</th><th class=n>${inr(r.grand)}</th></tr></table>`;
+ $('#prev').innerHTML=sheetHTML(q)}
+function onEd(e){if(view!=='new')return;const t=e.target,d=t.dataset;
+ if(d.p){let v=t.type==='checkbox'?t.checked:t.value;if(d.p==='pq')v=t.value===''?null:t.value;if(d.p==='brk')v=+v;set(cur,d.p,v);upd()}
+ else if(d.arr){const a=cur[d.arr],i=a.indexOf(t.value);if(t.checked&&i<0)a.push(t.value);if(!t.checked&&i>=0)a.splice(i,1);upd()}
+ else if(d.opt){t.checked?cur.opt[d.opt]=1:delete cur.opt[d.opt];upd()}
+ else if(d.q){cur.q[d.q]=t.value;upd(true)}}
+app.addEventListener('input',onEd);app.addEventListener('change',onEd);
+function saveQ(){const q=cur;if(!q.cust.name.trim()){alert('Enter the customer name before saving.');return}
+ if(S.quotes.some(x=>x.no===q.no&&x.id!==q.id)&&!confirm('Quotation number '+q.no+' already exists. Save anyway?'))return;
+ const i=S.quotes.findIndex(x=>x.id===q.id),c=JSON.parse(JSON.stringify(q));
+ if(i>=0)S.quotes[i]=c;else{S.quotes.push(c);if(q.no===S.co.prefix+S.co.seq)S.co.seq++}
+ if(save()){alert('Quotation '+q.no+' saved.');go('saved')}}
+
+/* ---------- saved quotations ---------- */
+let sf={q:'',st:''};
+function vSaved(){app.innerHTML=`<div class=bar><h2>Saved Quotations</h2><button class=btn onclick="newQuote()">Create Quotation</button></div><div class=card><div class=g style="margin-bottom:10px"><div class=w2><label>Search</label><input id=sq placeholder="Number, customer, organisation" value="${esc(sf.q)}"></div><div><label>Status</label><select id=ss><option value="">All</option>${['Draft','Sent','Accepted','Lost'].map(s=>`<option ${sf.st===s?'selected':''}>${s}</option>`).join('')}</select></div></div><div class=scroll id=sl></div></div>`;
+ $('#sq').oninput=e=>{sf.q=e.target.value;rSaved()};$('#ss').onchange=e=>{sf.st=e.target.value;rSaved()};rSaved()}
+function rSaved(){const f=norm(sf.q),Q=S.quotes.filter(q=>(!sf.st||q.status===sf.st)&&(!f||norm([q.no,q.cust.name,q.cust.org].join(' ')).includes(f))).sort((a,b)=>b.date.localeCompare(a.date));
+ $('#sl').innerHTML=Q.length?`<table class=t><tr><th>Quotation no.</th><th>Customer</th><th>kW</th><th>Date</th><th class=n>Grand total</th><th>Status</th><th></th></tr>${Q.map(q=>{const r=gt(q);return`<tr><td>${esc(q.no)}</td><td>${esc(q.cust.name)}${q.cust.org?'<br><small>'+esc(q.cust.org)+'</small>':''}</td><td>${cap(q)}</td><td>${dmy(q.date)}</td><td class=n>${inr(r.grand)}${r.miss.length?'<br><span class=miss>rate missing</span>':''}</td><td>${q.status}</td><td class=n><button class="btn sm alt" onclick="openQ('${q.id}',1)">View</button> <button class="btn sm alt" onclick="openQ('${q.id}')">Edit</button> <button class="btn sm alt" onclick="dupQ('${q.id}')">Duplicate</button> <button class="btn sm" onclick="dlPdf(S.quotes.find(x=>x.id=='${q.id}'))">PDF</button> <button class="btn sm red" onclick="delQ('${q.id}')">Delete</button></td></tr>`}).join('')}</table>`:'<p>No quotations match. Save a quotation to see it here.</p>'}
+function dupQ(id){const q=JSON.parse(JSON.stringify(S.quotes.find(x=>x.id===id)));q.id=uid();q.no=S.co.prefix+S.co.seq;S.co.seq++;q.date=today();q.status='Draft';S.quotes.push(q);save();rSaved()}
+function delQ(id){if(confirm('Delete this quotation permanently?')){S.quotes=S.quotes.filter(x=>x.id!==id);if(cur&&cur.id===id)cur=null;save();rSaved()}}
+
+/* ---------- master price sheet ---------- */
+const hasUrl=u=>/^https?:\/\//i.test(u||''),nAff=p=>S.quotes.filter(q=>lines(q).some(l=>l.m&&l.m.id===p.id)).length;
+function vMaster(){app.innerHTML=`<div class=bar><h2>Master Price Sheet</h2><input id=mq style="max-width:260px" placeholder="Search in selected category" value="${esc(mf.q)}"><button class=btn onclick="itemDlg()">Add material</button><button class="btn alt" onclick="document.getElementById('imp').click()">Bulk import CSV</button><button class="btn alt" onclick="expPrices()">Export CSV</button><input type=file id=imp accept=".csv" hidden></div>
+ <div class=stats id=ms></div>
+ <div class=note><b>Two separate prices.</b> Online MRP is internal reference only and never enters a quotation. Only the K-Shark Master Selling Price is used in quotations. This static app cannot look up live web prices, so record the MRP, source website, seller and verified date manually; unverified MRPs are flagged.</div>
+ <div class=mw><div class=side id=mside></div><div class=card style="margin:0"><div class=scroll id=mt></div></div></div>`;
+ $('#mq').oninput=e=>{mf.q=e.target.value;rMaster()};$('#imp').onchange=impPrices;rMaster()}
+function rMaster(){const P=S.prices,f=norm(mf.q),all=!mf.cat,L=P.filter(p=>(all||p.cat===mf.cat)&&(!f||norm([p.name,p.spec,p.cat,p.seller].join(' ')).includes(f)));
+ $('#ms').innerHTML=[[CATS.length,'Total categories'],[P.length,'Total products'],[P.filter(p=>p.mrp!=='').length,'Products with MRP'],[P.filter(p=>!p.verified).length,'Products with unverified MRP',1],[P.filter(p=>p.price==='').length,'Products without selling price',1]].map(c=>`<div class=stat style="${c[2]&&c[0]?'border-top-color:var(--red)':''}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+ $('#mside').innerHTML=`<button class="${all?'on':''}" onclick="mf.cat='';rMaster()"><span>All categories</span><span>${P.length}</span></button>`+SHOW.map(c=>{const n=P.filter(p=>p.cat===c),m=n.filter(p=>p.price==='').length;return`<button class="${mf.cat===c?'on':''}" onclick="mf.cat=this.dataset.c;rMaster()" data-c="${esc(c)}"><span>${esc(c)}</span><span>${m?`<span class=miss title="Missing selling price">${m}</span> / `:''}${n.length}</span></button>`}).join('');
+ const mc=p=>(p.mrp===''?'<span class=miss>Not verified</span>':inr(p.mrp))+`<br><small>${p.mrp!==''?(p.verified?esc(p.mrpType)+', verified '+dmy(p.verified):'<span class=miss>Unverified</span>'):''}${hasUrl(p.url)?` <a href="${esc(p.url)}" target=_blank rel="noopener noreferrer">source</a>`:''}</small>`;
+ $('#mt').innerHTML=`<table class=t><tr><th>Product</th>${all?'<th>Category</th>':''}<th>Specification / capacity</th><th>Unit</th><th class=n>Online MRP (reference)</th><th class=n>Master selling price ₹</th><th>GST %</th><th>Incl.</th><th>Updated</th><th>Active</th><th></th></tr>${L.map(p=>`<tr data-id="${p.id}"><td>${esc(p.name)}</td>${all?`<td>${esc(p.cat)}</td>`:''}<td>${esc(p.spec)}</td><td>${esc(p.unit)}</td><td class=n style="background:#f7f8fb">${mc(p)}</td><td style="width:120px"><input type=number min=0 step=any data-mp=price value="${p.price}" ${p.price===''?'style="border-color:var(--red)" placeholder="Not set"':''}></td><td style="width:64px"><input type=number min=0 step=any data-mp=gst value="${p.gst}"></td><td><input type=checkbox data-mp=incl ${p.incl?'checked':''}></td><td>${p.updated?dmy(p.updated):''}</td><td><input type=checkbox data-mp=active ${p.active?'checked':''}></td><td class=n><button class="btn sm alt" onclick="itemDlg('${p.id}')">Edit</button> <button class="btn sm red" onclick="delItem('${p.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan=11>No materials in this view. Use Add material.</td></tr>'}</table>`}
+function chPrice(p,v){if(v===p.price)return true;const n=nAff(p),o=p.price===''?'not set':inr(p.price);
+ if(!confirm(p.name+' ('+p.spec+')\nExisting selling price: '+o+'\nNew selling price: '+(v===''?'not set':inr(v))+'\n\n'+n+' saved quotation(s) use this item and will recalculate. Save this change?'))return false;
+ p.hist=(p.hist||[]).concat({d:today(),o:p.price,n:v}).slice(-20);p.price=v;p.updated=today();return true}
+document.addEventListener('change',e=>{const t=e.target,f=t.dataset.mp;if(!f)return;const p=S.prices.find(x=>x.id===t.closest('tr').dataset.id);
+ if(t.type==='checkbox'){p[f]=t.checked;p.updated=today()}else if(f==='price'){if(!chPrice(p,t.value===''?'':Math.max(0,+t.value))){t.value=p.price;return}}else{p[f]=Math.max(0,+t.value||0);p.updated=today()}
+ save();rMaster()});
+function itemDlg(id){const p=S.prices.find(x=>x.id===id)||{name:'',cat:mf.cat||CATS[0],spec:'',unit:'No',price:'',gst:18,incl:true,active:true,mrp:'',mrpType:MT[2],seller:'',url:'',verified:'',notes:'',hist:[]},d=$('#dlg'),F=(n,l,v,t='text',x='',c='')=>`<div class="${c}"><label>${l}</label><input id=f${n} type=${t} value="${esc(v)}" ${x}></div>`;
+ d.innerHTML=`<h3 style="margin-top:0;color:var(--navy)">${id?'Edit':'Add'} material</h3><div class=g>${F(1,'Product name',p.name,'text','','wf')}<div class=wf><label>Category</label><select id=f2>${CATS.map(c=>`<option ${p.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>${F(3,'Specification / capacity (must match quotation lookups, e.g. "12 kW", "3–5 kW | 2 IN 2 OUT", "550 W")',p.spec,'text','','wf')}${F(4,'Unit',p.unit)}<div><label>Status</label><select id=f8><option value=1 ${p.active?'selected':''}>Active</option><option value=0 ${!p.active?'selected':''}>Inactive</option></select></div>
+ <div class=wf style="border-top:1px solid var(--line);padding-top:8px"><b>K-Shark master selling price</b> (used in quotations)${id?`<br><small>Existing: ${p.price===''?'not set':inr(p.price)}. ${nAff(p)} saved quotation(s) use this item. A price change asks for confirmation.</small>`:''}</div>${F(5,'Selling price ₹',p.price,'number','min=0 step=any')}${F(6,'GST %',p.gst,'number','min=0 step=any')}<div><label>Price includes GST</label><select id=f7><option value=1 ${p.incl?'selected':''}>Inclusive</option><option value=0 ${!p.incl?'selected':''}>Exclusive</option></select></div>
+ <div class=wf style="border-top:1px solid var(--line);padding-top:8px"><b>Online MRP</b> (internal reference only, never used in quotations)</div>${F(9,'Online MRP ₹ (leave blank if unknown)',p.mrp,'number','min=0 step=any')}<div><label>Price type</label><select id=f10>${MT.map(m=>`<option ${p.mrpType===m?'selected':''}>${m}</option>`).join('')}</select></div>${F(11,'Source / seller name',p.seller)}${F(12,'Last verified date',p.verified,'date')}${F(13,'Source website URL (http/https)',p.url,'url','','wf')}<div class=wf><label>Notes</label><textarea id=f14 rows=2>${esc(p.notes)}</textarea></div>
+ ${(p.hist||[]).length?`<div class=wf><label>Selling price history</label><small>${p.hist.slice().reverse().map(h=>dmy(h.d)+': '+(h.o===''?'not set':inr(h.o))+' → '+(h.n===''?'not set':inr(h.n))).join('<br>')}</small></div>`:''}</div><div class=bar style="margin:14px 0 0"><button class=btn onclick="saveItem('${id||''}')">Save material</button><button class="btn alt" onclick="document.getElementById('dlg').close()">Cancel</button></div>`;d.showModal()}
+function saveItem(id){const v=i=>$('#f'+i).value,num=i=>v(i)===''?'':Math.max(0,+v(i));if(!v(1).trim()||!v(3).trim()){alert('Product name and specification are required.');return}
+ if(v(13).trim()&&!hasUrl(v(13).trim())){alert('Source URL must start with http:// or https://');return}
+ const o={name:v(1).trim(),cat:v(2),spec:v(3).trim(),unit:v(4).trim()||'No',gst:+v(6)||0,incl:v(7)==='1',active:v(8)==='1',mrp:num(9),mrpType:v(10),seller:v(11).trim(),verified:v(12),url:v(13).trim(),notes:v(14).trim()},price=num(5);
+ let p=S.prices.find(x=>x.id===id);if(p){if(!chPrice(p,price))return;Object.assign(p,o);p.updated=today()}else S.prices.push({id:uid(),...o,price,updated:today(),hist:[]});
+ save();$('#dlg').close();rMaster()}
+function delItem(id){if(confirm('Delete this material? Quotations using it will show a missing-rate warning.')){S.prices=S.prices.filter(x=>x.id!==id);save();rMaster()}}
+const PH=['name','category','specification','unit','price','gst','price_includes_gst','active','online_mrp','mrp_type','seller','source_url','verified_date','notes'];
+const expPrices=()=>dl('kshark_master_prices_'+today()+'.csv',csv([PH,...S.prices.map(p=>[p.name,p.cat,p.spec,p.unit,p.price,p.gst,p.incl?1:0,p.active?1:0,p.mrp,p.mrpType,p.seller,p.url,p.verified,p.notes])]),'text/csv');
+function impPrices(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const R=parseCSV(t),h=R.shift().map(x=>norm(x)),ix=n=>h.indexOf(n),g=(r,n)=>ix(n)<0?undefined:r[ix(n)];
+ if(['name','category','specification','price'].some(n=>ix(n)<0)){alert('CSV needs at least: name, category, specification, price. Use Export CSV as a template.');return}
+ const jobs=[];R.forEach(r=>{const o={name:g(r,'name'),cat:g(r,'category'),spec:g(r,'specification')};if(!o.name||!o.spec||!CATS.includes(o.cat))return;
+  const pr=g(r,'price'),mr=g(r,'online_mrp'),u=g(r,'source_url'),m=S.prices.find(p=>p.cat===o.cat&&norm(p.spec)===norm(o.spec)&&norm(p.name)===norm(o.name));
+  Object.assign(o,{unit:g(r,'unit')||(m?m.unit:'No'),price:pr===''||pr==null?'':Math.max(0,+pr),gst:+g(r,'gst')||0,incl:g(r,'price_includes_gst')!=='0',active:g(r,'active')!=='0'});
+  if(mr!==undefined)o.mrp=mr===''?'':Math.max(0,+mr);if(g(r,'mrp_type'))o.mrpType=g(r,'mrp_type');if(g(r,'seller')!==undefined)o.seller=g(r,'seller');if(u!==undefined)o.url=hasUrl(u)?u:'';if(g(r,'verified_date')!==undefined)o.verified=g(r,'verified_date');if(g(r,'notes')!==undefined)o.notes=g(r,'notes');jobs.push([m,o])});
+ const ch=jobs.filter(j=>j[0]&&j[0].price!==j[1].price).length;
+ if(!confirm(jobs.length+' rows: '+jobs.filter(j=>!j[0]).length+' new, '+jobs.filter(j=>j[0]).length+' existing. '+ch+' selling price change(s) will update linked quotations. Import?'))return;
+ jobs.forEach(([m,o])=>{if(m){if(m.price!==o.price){m.hist=(m.hist||[]).concat({d:today(),o:m.price,n:o.price}).slice(-20)}Object.assign(m,o);m.updated=today()}else S.prices.push({id:uid(),mrp:'',mrpType:MT[2],seller:'',url:'',verified:'',notes:'',...o,updated:today(),hist:[]})});
+ save();rMaster()});e.target.value=''}
+
+/* ---------- CSV helpers ---------- */
+const csv=(rows)=>'\ufeff'+rows.map(r=>r.map(v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+function parseCSV(t){const rows=[];let r=[],v='',q=false;t=t.replace(/^\ufeff/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=c}else if(c=='"')q=true;else if(c==','){r.push(v);v=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(v);v='';if(r.some(x=>x!==''))rows.push(r);r=[]}else v+=c}if(v!==''||r.length){r.push(v);rows.push(r)}return rows}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+
+/* ---------- settings ---------- */
+function vSettings(){const c=S.co,I=(l,p,t='text',cl='')=>`<div class="${cl}"><label>${l}</label><input type=${t} data-co="${p}" value="${esc(c[p])}"></div>`,T=(l,p)=>`<div class=wf><label>${l}</label><textarea rows=3 data-co="${p}">${esc(c[p])}</textarea></div>`;
+ app.innerHTML=`<div class=bar><h2>Company Settings</h2></div><div class=card><div class=g>${I('Company name','name','text','w2')}${I('Address','addr','text','w2')}${I('Contact numbers','phone')}${I('Email','email','email')}${I('GSTIN','gstin')}${I('Default validity (days)','days','number')}${I('Quotation number prefix','prefix')}${I('Next quotation number','seq','number')}${T('Bank details','bank')}${T('Default terms and conditions (one per line)','terms')}${T('Default customer scope (one per line)','scope')}<div class=wf><label>Company logo</label>${c.logo?`<img src="${c.logo}" style="max-height:70px;display:block;margin-bottom:6px">`:''}<input type=file id=lg accept="image/*"> ${c.logo?'<button class="btn sm red" onclick="S.co.logo=\'\';save();vSettings()">Remove logo</button>':''}</div></div><p style="font-size:12px;color:var(--mute)">Changes save automatically and apply to every quotation, saved or new.</p></div>`;
+ $('#lg').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,320/im.width),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.co.logo=cv.toDataURL('image/png');save();vSettings()};im.src=URL.createObjectURL(f)}}
+document.addEventListener('change',e=>{const k=e.target.dataset.co;if(k){S.co[k]=e.target.type==='number'?+e.target.value:e.target.value;save()}});
+
+/* ---------- backup ---------- */
+function vBackup(){app.innerHTML=`<div class=bar><h2>Backup &amp; Restore</h2></div><div class=note><b>Where is my data?</b> Settings, master prices and quotations live in this browser's LocalStorage on this device only. They do not sync between phones, laptops or browsers, and clearing browser data deletes them. Export a backup regularly and import it on any other device to continue there.</div>
+ <div class=card><h3>Export</h3><div class=bar><button class=btn onclick="expAll()">Export all data (JSON)</button><button class="btn alt" onclick="expPrices()">Export master prices (CSV)</button><button class="btn alt" onclick="expQuotes()">Export quotations (CSV)</button></div><p>Last backup: ${S.lastBackup?new Date(S.lastBackup).toLocaleString():'never'}</p></div>
+ <div class=card><h3>Restore</h3><p>Importing replaces everything in this browser with the backup file.</p><input type=file id=ri accept=".json"></div>
+ <div class=card><h3>Clear data</h3><p>Deletes all quotations, prices and settings from this browser. Export a backup first.</p><button class="btn red" onclick="clr()">Clear all data</button></div>`;
+ $('#ri').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.prices||!d.co||!d.quotes)throw 0;if(!confirm('Replace all current data with this backup ('+d.quotes.length+' quotations, '+d.prices.length+' price items)?'))return;S=mig(d);cur=null;save();alert('Backup restored.');go('dash')}catch(x){alert('This file is not a valid K-Shark backup.')}})}}
+function expAll(){S.lastBackup=Date.now();save();dl('kshark_backup_'+today()+'.json',JSON.stringify(S,null,1),'application/json');go('backup')}
+const expQuotes=()=>dl('kshark_quotations_'+today()+'.csv',csv([['quotation_no','date','customer','organisation','category','capacity_kw','status','grand_total','missing_rates'],...S.quotes.map(q=>{const r=gt(q);return[q.no,q.date,q.cust.name,q.cust.org,q.cat,cap(q),q.status,r.grand,r.miss.length]})]),'text/csv');
+function clr(){if(confirm('This permanently deletes all data in this browser. Continue?')&&confirm('Last chance: have you exported a backup?')){localStorage.removeItem(K);S=fresh();cur=null;save();go('dash')}}
+document.addEventListener('input',e=>{const t=e.target;if(t.type==='number'&&t.value.startsWith('-'))t.value=t.value.replace(/^-+/,'')},true);
+go('dash');
+</script>
+</body>
+</html>

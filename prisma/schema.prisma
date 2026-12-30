@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model MasterPrice {
+  id            String   @id @default(cuid())
+  name          String
+  category      String
+  specification String
+  unit          String
+  sellingPrice  Decimal? @db.Decimal(14, 2)
+  gstPercent    Decimal  @default(18) @db.Decimal(5, 2)
+  gstInclusive  Boolean  @default(true)
+  active        Boolean  @default(true)
+
+  // Online MRP is an internal comparison reference only.
+  onlineMrp     Decimal? @db.Decimal(14, 2)
+  mrpType       String   @default("Marketplace selling price")
+  seller        String   @default("")
+  sourceUrl     String   @default("")
+  verifiedDate  DateTime?
+  notes         String   @default("")
+  options       String[] @default([])
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  history       MasterPriceHistory[]
+
+  @@index([category])
+  @@index([active])
+  @@index([name])
+  @@index([updatedAt])
+  @@unique([category, name, specification])
+}
+
+model MasterPriceHistory {
+  id              String      @id @default(cuid())
+  masterPriceId   String
+  previousPrice   Decimal?    @db.Decimal(14, 2)
+  newPrice        Decimal?    @db.Decimal(14, 2)
+  changedAt       DateTime    @default(now())
+  note            String      @default("")
+  material        MasterPrice @relation(fields: [masterPriceId], references: [id], onDelete: Cascade)
+
+  @@index([masterPriceId, changedAt])
+}
+
+model CompanySetting {
+  id        String   @id @default("main")
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+model QuotationSequence {
+  id         String @id @default("main")
+  lastNumber Int    @default(0)
+}
+
+model Quotation {
+  id           String   @id @default(cuid())
+  quotationNo  String   @unique
+  quotationDate DateTime
+  customerName String
+  customerOrg  String   @default("")
+  category     String
+  capacityKw   Float
+  status       String   @default("Draft")
+  grandTotal   Decimal  @default(0) @db.Decimal(14, 2)
+  payload      Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([quotationDate])
+  @@index([customerName])
+  @@index([category])
+  @@index([status])
+}
